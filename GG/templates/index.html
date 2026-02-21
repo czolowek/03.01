@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Товари</h1>
+
+{% for p in products %}
+<div style="background:white;padding:20px;margin-bottom:20px;border-radius:10px;">
+    <h2>{{ p.name }}</h2>
+    <p>Ціна: {{ p.price }} грн</p>
+
+    {% if user.is_authenticated %}
+        <a class="btn" href="/add/{{ p.id }}/">Додати в кошик</a>
+    {% else %}
+        <p>Увійдіть, щоб додати товар</p>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

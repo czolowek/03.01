@@ -1,0 +1,10 @@
+<header>
+    <a href="/">Головна</a>
+
+    {% if user.is_authenticated %}
+        <a href="/basket">Кошик</a>
+        <a href="/logout">Вийти</a>
+    {% else %}
+        <a href="/login">Увійти</a>
+    {% endif %}
+</header>
